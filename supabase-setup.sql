@@ -12,7 +12,7 @@ alter table public.closed add column if not exists owner_id uuid references auth
 do $$
 declare
   v_owner uuid;
-  v_email text := 'YOUR_EMAIL_HERE';
+  v_email text := 'toxirjonovbegzod12@gmail.com';
   v_pk text;
 begin
   select id into v_owner
@@ -21,7 +21,7 @@ begin
   limit 1;
 
   if v_owner is null then
-    raise exception 'Email topilmadi. YOUR_EMAIL_HERE qiymatini Supabase Auth dagi egasining emailiga almashtiring.';
+    raise exception 'Email topilmadi. toxirjonovbegzod12@gmail.com qiymatini Supabase Auth dagi egasining emailiga almashtiring.';
   end if;
 
   -- Avvalgi umumiy ma'lumotlar hozirgi egasining hisobiga biriktiriladi.
