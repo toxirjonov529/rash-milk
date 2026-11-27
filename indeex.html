@@ -233,13 +233,64 @@ table tfoot td{font-weight:700}
 .fin-row b{color:var(--ink);font-variant-numeric:tabular-nums}
 .fin small{font-size:12px;color:var(--muted)}
 @media (max-width:560px){.dright{align-items:stretch;min-width:0;width:100%}.fin{max-width:none}}
+.langsel{height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 8px;font:500 14px Onest,system-ui,sans-serif;cursor:pointer}
+@media (max-width:560px){.langsel{height:34px;font-size:13px;padding:0 4px}}
+
+/* ===== Zamonaviy dizayn, 3-bosqich ===== */
+.logo{white-space:nowrap;font-size:22px;letter-spacing:-.02em}
+.nav{background:color-mix(in srgb,var(--bg) 86%,transparent);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{gap:14px}
+.nav a.l{padding:8px 12px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.nav a.l:hover{background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand)}
+.lseg{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--surface);border:1px solid var(--line);flex:none;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.lseg button{border:0;background:transparent;color:var(--muted);font:700 12px/1 Onest,system-ui,sans-serif;letter-spacing:.04em;height:32px;min-width:38px;padding:0 9px;border-radius:9px;cursor:pointer;transition:background .2s,color .2s}
+.lseg button:hover{color:var(--ink)}
+.lseg button.on{background:var(--brand);color:var(--bi)}
+.lseg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (max-width:560px){.lseg button{min-width:34px;padding:0 6px;height:30px}.logo{font-size:19px}}
+.btn{border-radius:12px;font-weight:600;letter-spacing:.005em;background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 80%,#10B981))}
+.btn.alt{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.btn.alt:hover{border-color:var(--brand);color:var(--brand)}
+.btn.icon{width:44px;padding:0;min-height:44px;border-radius:12px}
+input,select,textarea{border-radius:12px}
+.tabs{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.tabs button{border-radius:10px;border:0}
+.tabs button.on{background:var(--brand);color:var(--bi)}
+.dcard,.mcard,.fin,.per,.mform{border-radius:16px}
+.hero h1,.hero .h1{letter-spacing:-.035em}
+.hero::before{background:radial-gradient(55% 55% at 85% 15%,color-mix(in srgb,var(--brand) 14%,transparent),transparent 70%)}
+.panel{box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.06)}
+@media (prefers-reduced-motion:reduce){.lseg button,.btn{transition:none}}
+
+/* Til menyusi */
+.lang{position:relative;flex:none}
+.lbtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:12px}
+.lbtn svg{display:block}
+.lmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(15,23,42,.14);z-index:60;display:flex;flex-direction:column;gap:2px}
+.lmenu[hidden]{display:none}
+.lmenu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:500 14px/1.2 Onest,system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.lmenu button:hover{background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.lmenu button.on{color:var(--brand);font-weight:700}
+.lmenu button.on::after{content:"✓";font-size:14px}
+.lmenu button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+@media (max-width:560px){.lmenu{right:-6px;min-width:200px}}
 </style>
 </head>
 <body>
 <div class="nav"><div class="wrap">
   <a class="logo" href="#top"><span class="drop" aria-hidden="true"></span>Rash-mik</a>
   <a class="l" href="#qanday">Qanday ishlaydi</a><a class="l" href="#daftar">Daftar</a><a class="l" href="#kalkulyator">Hisoblash</a><a class="l" href="#savol">Savollar</a>
-  <button class="btn alt icon" id="theme" type="button" aria-label="Tungi/kunduzgi rejim">◐</button>
+  <div class="lang" id="lang">
+            <button class="btn alt icon lbtn" id="langbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Til / Язык" title="Til / Язык">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+            </button>
+            <div class="lmenu" id="lmenu" role="menu" hidden>
+              <button type="button" role="menuitemradio" data-l="ru">Русский</button>
+              <button type="button" role="menuitemradio" data-l="lat">O‘zbekcha (lotin)</button>
+              <button type="button" role="menuitemradio" data-l="cyr">Ўзбекча (кирилл)</button>
+            </div>
+          </div>
+          <button class="btn alt icon" id="theme" type="button" aria-label="Tungi/kunduzgi rejim">◐</button>
   <a class="btn sm" href="#daftar">Daftar</a>
 </div></div>
 
@@ -444,9 +495,9 @@ function tween(node,to,f){
   requestAnimationFrame(step);
 }
 var tt;
-function toast(m,err){var t=$("toast");t.textContent=m;t.className="show"+(err?" err":"");clearTimeout(tt);tt=setTimeout(function(){t.className=""},2600)}
+function toast(m,err){var t=$("toast");t.textContent=m;applyLang();t.className="show"+(err?" err":"");clearTimeout(tt);tt=setTimeout(function(){t.className=""},2600)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function say(t,err){var m=$("msg");m.textContent=t;m.className="hint"+(err?" err":"")}
+function say(t,err){var m=$("msg");m.textContent=t;applyLang();m.className="hint"+(err?" err":"")}
 function fail(){toast("Saqlab bo‘lmadi. Ruxsat yoki internetni tekshiring.",true)}
 function twoTap(btn,label,fn){
   if(btn.dataset.s){delete btn.dataset.s;btn.textContent=btn.dataset.o;fn();return}
@@ -636,7 +687,7 @@ function renderCustomers(){
     var acts=el("div","macts");
     var be=el("button","btn alt sm","Tahrir");be.type="button";be.onclick=function(){openCustForm(c)};
     var bh=el("button","btn alt sm",openHist===c.key?"Yopish":"Tarix");bh.type="button";
-    bh.onclick=function(){openHist=openHist===c.key?null:c.key;renderCustomers()};
+    bh.onclick=function(){openHist=openHist===c.key?null:c.key;renderCustomers();applyLang()};
     acts.appendChild(be);acts.appendChild(bh);head.appendChild(acts);
     card.appendChild(head);
     var stats=el("div","mstats");
@@ -756,7 +807,7 @@ function renderDash(){
   if(!bs.children.length)for(var i=0;i<5;i++){var b=el("div","bar");b.appendChild(el("i"));b.appendChild(el("span"));bs.appendChild(b)}
   days.forEach(function(x,i){var b=bs.children[i];b.firstChild.style.height=Math.max(4,x/mx*70)+"px";b.lastChild.textContent=(i+1)+"-kun"+(x?" · "+fmt(x):"")});
 }
-function render(){renderHero();renderWrite();renderTable();renderHist();renderSet();renderDash();renderCustomers()}
+function render(){renderHero();renderWrite();renderTable();renderHist();renderSet();renderDash();renderCustomers();applyLang()}
 
 /* ---------- yozish ---------- */
 function syncType(t){var on=$("ck-"+t).checked;$("tc-"+t).classList.toggle("on",on);$("tb-"+t).hidden=!on}
@@ -881,6 +932,7 @@ else{rv.forEach(function(e){e.classList.add("in")})}
 
 /* ---------- Supabase ---------- */
 function showAuth(message){
+  setTimeout(applyLang,0);
   var box=$("appmsg");box.hidden=false;
   box.innerHTML='<strong>Rash-mik hisobiga kirish</strong><p id="authmsg" class="hint"></p><div style="display:grid;gap:10px;max-width:420px;margin-top:12px"><label>Email<input id="auth-email" type="email" autocomplete="email" placeholder="email@example.com"></label><label>Parol<input id="auth-pass" type="password" autocomplete="current-password" placeholder="Kamida 8 ta belgi"></label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="auth-login" type="button">Kirish</button><button class="btn alt" id="auth-signup" type="button">Ro‘yxatdan o‘tish</button></div></div>';
   $("authmsg").textContent=message||"Supabase hisobingiz orqali kiring.";
@@ -988,6 +1040,166 @@ async function startApp(session){
   db.collection("entries").onSnapshot(function(s){entries=s.docs.map(function(x){return Object.assign({id:x.id},x.data())});render()},eh);
   db.collection("closed").orderBy("per","desc").limit(24).onSnapshot(function(s){closed=s.docs.map(function(x){return Object.assign({},x.data())});render()},eh);
 }
+/* ===== Til: lotin, kirill, rus ===== */
+var LANG_KEY="rm_lang",lang="lat";
+try{lang=localStorage.getItem(LANG_KEY)||"lat"}catch(e){}
+var RAW={
+"Qanday ishlaydi":"Как это работает","Daftar":"Журнал","Hisoblash":"Расчёт","Savollar":"Вопросы",
+"Sut qancha kelsa,":"Сколько молока пришло,","hisob shuncha":"столько и","aniq.":"точный учёт.",
+"Rash-mik har bir sut beruvchining ismini, joyini va topshirgan litrini yozib boradi. Har 5 kunda jami hisoblanib, pul egalariga taqsimlanadi.":"Rash-mik записывает имя, место и литры от каждого поставщика молока. Каждые 5 дней всё суммируется, и деньги распределяются между поставщиками.",
+"Daftarni ochish":"Открыть журнал","Hamma qurilmada bir xil ma’lumot":"Одинаковые данные на всех устройствах",
+"Litr aniq yoziladi":"Литры записываются точно","5 kunda hisob":"Расчёт за 5 дней","Joriy davr":"Текущий период",
+"sut beruvchi":"поставщиков","jami litr":"всего литров","jami soʻm":"всего сум",
+"Ma’lumot yuklanmoqda…":"Загрузка данных…","Uch qadamda: yig‘ish, yozish, hisoblash":"В три шага: сбор, запись, расчёт",
+"Qog‘ozdagi daftar o‘rniga bitta joyda yig‘ilgan, tushunarli hisob.":"Вместо бумажного журнала — понятный учёт в одном месте.",
+"Sutni yig‘ib olamiz":"Собираем молоко","Odamlarning oldiga borib, sutni qabul qilamiz.":"Приходим к людям и принимаем молоко.",
+"Ism, joy va litrni yozamiz":"Записываем имя, место и литры","Kim, qayerdan, necha litr bergani shu zahoti serverdagi daftarga tushadi.":"Кто, откуда и сколько литров сдал, сразу попадает в журнал на сервере.",
+"5 kunda hisoblab, pulni beramiz":"Считаем за 5 дней и выплачиваем","Besh kunlik jami litr narxga ko‘paytiriladi, har kimning puli alohida chiqadi.":"Общие литры за пять дней умножаются на цену, и каждый получает свою сумму.",
+"Sut daftari":"Журнал молока","Haqiqiy daftar: yozganingiz serverda saqlanadi va barcha qabul qiluvchilarda darrov ko‘rinadi.":"Настоящий журнал: записи хранятся на сервере и сразу видны на всех устройствах.",
+"Bosh sahifa":"Главная","Yozish":"Запись","Hisob":"Расчёт","Mijozlar":"Клиенты","Tarix":"История","Sozlama":"Настройки",
+"Xush kelibsiz":"Добро пожаловать","Boshqaruv paneli":"Панель управления","Sof foyda · joriy davr":"Чистая прибыль · текущий период",
+"Zavodga:":"Заводу:","Odamlarga:":"Поставщикам:","Jami foyda (hamma davr):":"Общая прибыль (все периоды):",
+"Joriy davr litri":"Литры за текущий период","Sut topshirganlar":"Сдали молоко","Odamlarga to‘lov":"Выплаты поставщикам",
+"soʻm":"сум","To‘lanishi kerak":"К выплате","soʻm (tarixdan)":"сум (из истории)","Jami mijozlar":"Всего клиентов",
+"Kunlar bo‘yicha litr":"Литры по дням","Ism":"Имя","Joyi":"Место","Kun":"День","Sut turi":"Тип молока",
+"bir nechtasini belgilash mumkin":"можно выбрать несколько","Yog‘li sut":"Жирное молоко","Abarot sut":"Обрат",
+"Daftarga yozish":"Записать в журнал","Oxirgi yozuvlar":"Последние записи","Ism / joyi":"Имя / место",
+"Yog‘li, l":"Жирное, л","Abarot, l":"Обрат, л","Pul (soʻm)":"Сумма (сум)","Jami":"Итого",
+"Hisobotni nusxalash":"Скопировать отчёт","Yangi mijoz":"Новый клиент","Telefon":"Телефон",
+"Saqlash":"Сохранить","Bekor qilish":"Отмена","1 litr narxi":"Цена за 1 литр",
+"Yog‘li va abarot sutning narxi alohida belgilanadi. Davr yopilganda shu narxlar hisobga olinadi.":"Цены на жирное и обрат задаются отдельно. При закрытии периода учитываются эти цены.",
+"Yog‘li sut, soʻm/l":"Жирное молоко, сум/л","Abarot sut, soʻm/l":"Обрат, сум/л","Zavodga yog‘li, soʻm/l":"Заводу, жирное, сум/л",
+"Zavodga abarot, soʻm/l":"Заводу, обрат, сум/л","Narxlarni saqlash":"Сохранить цены","Davrni yopish":"Закрыть период",
+"Joriy 5 kunlik hisob “Tarix”ga o‘tadi, yangi davr bo‘sh daftar bilan boshlanadi.":"Текущий 5-дневный расчёт перейдёт в «Историю», новый период начнётся с пустого журнала.",
+"Qabul qiluvchilar":"Приёмщики","Har bir email hisobi o‘zining alohida daftariga ega. Boshqa foydalanuvchi sizning yozuvlaringizni ko‘ra olmaydi.":"У каждого аккаунта свой журнал. Другой пользователь не видит ваши записи.",
+"Besh kunda qancha olasiz?":"Сколько вы заработаете за пять дней?","Kuniga necha litr topshirishingizni tanlang.":"Выберите, сколько литров в день вы сдаёте.",
+"Kuniga":"В день","litr":"л","Taxminiy narx:":"Примерная цена:","5 kunda":"За 5 дней",
+"Har 5 kunda bitta hisob-kitob":"Один расчёт каждые 5 дней","Hamma bir xil muddatda, bir xil tartibda hisoblanadi.":"Все считаются в одни сроки и по одним правилам.",
+"kun":"день","to‘lov":"выплата","Narxni egasi belgilaydi. O‘zgarsa, faqat keyingi yopiladigan davrga ta’sir qiladi.":"Цену задаёт владелец. Изменение действует только на следующий закрываемый период.",
+"Sut mahsulotlari":"Молочные продукты","Yig‘ilgan sutdan tayyorlanadigan mahsulotlar shu yerda turadi.":"Здесь представлены продукты из собранного молока.",
+"Yog‘i ko‘proq, alohida narxda.":"Больше жирности, отдельная цена.","Yog‘i olingan sut, alohida narxda.":"Молоко с частично снятыми сливками, отдельная цена.",
+"Qatiq":"Катык","Kunlik sutdan tayyorlanadi.":"Готовится из суточного молока.","Qaymoq":"Сметана","Quyuq, o‘z sutimizdan.":"Густая, из нашего молока.",
+"Suzma":"Сузьма","Uy usulida, yangi.":"Домашнего приготовления, свежая.",
+"Ko‘p beriladigan savollar":"Частые вопросы","Eng kerakli javoblar bir joyda.":"Самые нужные ответы в одном месте.",
+"Pul qachon beriladi?":"Когда выплачивают деньги?",
+"Har 5 kunlik davr tugagach, jami litr narxga ko‘paytirilib, har kimga alohida hisoblanadi. “Tarix”da kim olgani belgilab boriladi.":"После каждого 5-дневного периода общий объём умножается на цену и считается для каждого отдельно. В «Истории» отмечается, кто получил.",
+"1 litr narxi qancha?":"Сколько стоит литр?",
+"Yog‘li va abarot sutning narxi alohida belgilanadi. Belgilanmaguncha pul ustunida chiziqcha turadi.":"Цены на жирное и обрат задаются отдельно. Пока цена не задана, в столбце суммы стоит прочерк.",
+"Yog‘li va abarot sut farqi nima?":"В чём разница между жирным и обратом?",
+"Har bir yozuvda sut turi belgilanadi. Pul esa har tur uchun o‘z narxi bo‘yicha alohida hisoblanadi.":"В каждой записи указывается тип молока. Деньги считаются отдельно по цене каждого типа.",
+"Xato yozsam-chi?":"Что если ошибся?",
+"“Yozish” bo‘limidagi oxirgi yozuvlardan ✕ tugmasini ikki marta bosib o‘chirasiz va qayta kiritasiz.":"Удалите ошибочную запись кнопкой ✕ в «Последних записях» (нажмите дважды) и введите заново.",
+"Ma’lumot qayerda saqlanadi?":"Где хранятся данные?",
+"Serverda. Qaysi telefon yoki kompyuterdan ochsangiz ham bir xil daftar ko‘rinadi.":"На сервере. С любого телефона или компьютера вы увидите один и тот же журнал.",
+"Sut berasizmi? Daftarga yozdiring.":"Сдаёте молоко? Запишитесь в журнал.",
+"Ismingiz va joyingizni yozib qo‘ying, qolganini Rash-mik hisoblaydi.":"Оставьте имя и место, остальное посчитает Rash-mik.",
+"© 2026 Rash-mik. Sut mahsulotlari.":"© 2026 Rash-mik. Молочные продукты.",
+"Masalan, 3500":"Например, 3500","Necha litr":"Сколько литров","Masalan, Qorasuv":"Например, Корасув",
+"Narx, so‘m/l":"Цена, сум/л","Masalan, Bayroq":"Например, Байрок","Masalan, 5500":"Например, 5500",
+"Tungi/kunduzgi rejim":"Ночной/дневной режим","Masalan, Karim aka":"Например, Карим ака",
+"Kuniga necha litr":"Сколько литров в день","Masalan, 6000":"Например, 6000","Masalan, 3000":"Например, 3000",
+"Qidirish: ism, joy yoki telefon":"Поиск: имя, место или телефон",
+"Narxlar saqlandi":"Цены сохранены","Mijoz saqlandi":"Клиент сохранён","Ismni yozing.":"Введите имя.","Joyini yozing.":"Введите место.",
+"Ma’lumot hali yuklanmoqda, bir oz kuting.":"Данные ещё загружаются, подождите.",
+"Sut turini belgilang (yog‘li yoki abarot).":"Выберите тип молока (жирное или обрат).",
+"Qidiruv bo‘yicha mijoz topilmadi.":"Клиенты по запросу не найдены.",
+"Hali mijozlar yo‘q. “Yangi mijoz” tugmasi bilan qo‘shing.":"Клиентов пока нет. Добавьте кнопкой «Новый клиент».",
+"Yozuvlar yo‘q.":"Записей нет.","Hali yopilgan davr yo‘q.":"Закрытых периодов пока нет.",
+"Daftar bo‘sh. “Yozish” bo‘limidan qo‘shing.":"Журнал пуст. Добавьте в разделе «Запись».",
+"Bu mijozning yozuvlari bor, shuning uchun ism va joy o‘zgarmaydi. Faqat telefonni o‘zgartirishingiz mumkin.":"У клиента есть записи, поэтому имя и место не меняются. Можно изменить только телефон.",
+"Tahrir":"Изменить","Yopish":"Закрыть","Jami litr":"Всего литров","Jami pul":"Всего денег","Qarzdorlik":"Долг",
+"Joyi yo‘q":"Нет места","Mijozni tahrirlash":"Изменить клиента","Chiqish":"Выйти","Kirish":"Войти",
+"Ro‘yxatdan o‘tish":"Регистрация","Parol":"Пароль","to‘langan":"оплачено","to‘lanmagan":"не оплачено",
+"Yozib bo‘lmadi. Egasi sizni Contributor qilib qo‘shganini tekshiring.":"Не удалось записать. Проверьте доступ к аккаунту.",
+"Hisobingiz hali ruxsat ro‘yxatiga qo‘shilmagan.":"Аккаунт ещё не добавлен в список доступа."
+};
+function nrm(s){return String(s).replace(/[‘’ʻ`´']/g,"'").replace(/\s+/g," ").trim()}
+var RU={};Object.keys(RAW).forEach(function(k){RU[nrm(k)]=RAW[k]});
+function ruPattern(core){
+  var m=core.match(/^Xush kelibsiz(.*)$/);
+  if(m)return "Добро пожаловать"+m[1];
+  return null;
+}
+var CYR={"a":"а","b":"б","d":"д","e":"е","f":"ф","g":"г","h":"ҳ","i":"и","j":"ж","k":"к","l":"л","m":"м","n":"н","o":"о","p":"п","q":"қ","r":"р","s":"с","t":"т","u":"у","v":"в","x":"х","y":"й","z":"з","c":"к","w":"в","sh":"ш","ch":"ч","ng":"нг","yo":"ё","yu":"ю","ya":"я","ye":"е","o'":"ў","g'":"ғ"};
+function toCyr(s){
+  var parts=s.split(/(Rash-mik|RASH-MIK)/);
+  return parts.map(function(part){
+    if(part==="Rash-mik"||part==="RASH-MIK")return part;
+    return part.replace(/(?:[oOgG][‘’ʻ`'´])|(?:sh|ch|ng|yo|yu|ya|ye)|[A-Za-z]|[‘’ʻ`'´]/gi,function(tok){
+      if(tok.length===1&&/[‘’ʻ`'´]/.test(tok))return "";
+      var low=tok.toLowerCase().replace(/[‘’ʻ`´]/g,"'");
+      var out=CYR[low];
+      if(out===undefined)return tok;
+      if(tok===tok.toUpperCase()&&tok.length>1)return out.toUpperCase();
+      if(/^[A-Z]/.test(tok))return out.charAt(0).toUpperCase()+out.slice(1);
+      return out;
+    });
+  }).join("");
+}
+function trStr(src){
+  var lead=src.match(/^\s*/)[0],trail=src.match(/\s*$/)[0],core=src.trim();
+  if(!core)return src;
+  if(lang==="cyr")return lead+toCyr(core)+trail;
+  if(lang==="ru"){
+    var v=RU[nrm(core)];
+    if(v===undefined)v=ruPattern(core);
+    return v===null||v===undefined?src:lead+v+trail;
+  }
+  return src;
+}
+function applyText(n){
+  var cur=n.nodeValue;
+  if(!cur||!cur.trim())return;
+  if(n.__out===undefined||cur!==n.__out)n.__src=cur;
+  var out=trStr(n.__src);
+  n.__out=out;
+  if(cur!==out)n.nodeValue=out;
+}
+function applyAttr(el,a){
+  var cur=el.getAttribute(a);if(cur===null)return;
+  var sk="__src_"+a,ok="__out_"+a;
+  if(el[ok]===undefined||cur!==el[ok])el[sk]=cur;
+  var out=trStr(el[sk]);el[ok]=out;
+  if(cur!==out)el.setAttribute(a,out);
+}
+function applyLang(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;if(p.closest&&p.closest(".lang"))return NodeFilter.FILTER_REJECT;
+    var t=p.nodeName;
+    if(t==="SCRIPT"||t==="STYLE"||t==="OPTION"||t==="SELECT"||t==="TEXTAREA")return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  var nodes=[],n;while((n=w.nextNode()))nodes.push(n);
+  nodes.forEach(applyText);
+  document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(function(el){
+    ["placeholder","aria-label","title"].forEach(function(a){if(el.hasAttribute(a))applyAttr(el,a)});
+  });
+  document.documentElement.lang=lang==="ru"?"ru":(lang==="cyr"?"uz-Cyrl":"uz");
+}
+(function(){
+  var wrap=$("lang"),btn=$("langbtn"),menu=$("lmenu");
+  if(!wrap||!btn||!menu)return;
+  function paint(){
+    Array.prototype.forEach.call(menu.querySelectorAll("button"),function(b){
+      var on=b.dataset.l===lang;b.classList.toggle("on",on);b.setAttribute("aria-checked",on);
+    });
+  }
+  function setOpen(open){
+    menu.hidden=!open;btn.setAttribute("aria-expanded",open);
+  }
+  btn.addEventListener("click",function(e){e.stopPropagation();setOpen(menu.hidden)});
+  menu.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-l]");if(!b)return;
+    lang=b.dataset.l;
+    try{localStorage.setItem(LANG_KEY,lang)}catch(err){}
+    paint();setOpen(false);applyLang();btn.focus();
+  });
+  document.addEventListener("click",function(e){if(!wrap.contains(e.target))setOpen(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false)});
+  paint();
+})();
+applyLang();
+
 async function init(){
   bind();calc();render();
   if(!window.supabase||!window.RASH_SUPABASE_URL||!window.RASH_SUPABASE_ANON_KEY||window.RASH_SUPABASE_URL.indexOf("YOUR_")!==-1){
