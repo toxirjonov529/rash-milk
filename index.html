@@ -274,6 +274,210 @@ input,select,textarea{border-radius:12px}
 .lmenu button.on::after{content:"✓";font-size:14px}
 .lmenu button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
 @media (max-width:560px){.lmenu{right:-6px;min-width:200px}}
+
+  .btn-sub {
+  background: linear-gradient(135deg, #166534 0%, #16a34a 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 8px 14px;
+  min-height: 40px;
+  border-radius: 12px !important;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25) !important;
+  transition: all 0.25s ease;
+}
+
+.btn-sub:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.4) !important;
+}
+
+.btn-sub:hover { background: #dcfce7; }
+
+.pay-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+.pay-modal-backdrop.open { display: flex; }
+
+.pay-modal {
+  background: #ffffff;
+  color: #0f172a;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  position: relative;
+}
+.pay-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f1f5f9;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+.plan-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+.plan-item.active {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  font-weight: 600;
+}
+.pay-methods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.pay-btn {
+  padding: 12px 8px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  text-align: center;
+}
+.pay-btn:hover { transform: translateY(-2px); }
+.pay-btn.click { color: #0088cc; border-color: #bae6fd; }
+.pay-btn.payme { color: #00cccc; border-color: #a5f3fc; }
+.pay-btn.hamkor { color: #15803d; border-color: #bbf7d0; }
+/* -------------------------------------------------------------------------------------- */
+/* Zamonaviy SaaS Dizayn elementlari */
+body {
+  background: radial-gradient(circle at top right, #f0fdf4 0%, #f8fafc 50%, #ffffff 100%);
+  min-height: 100vh;
+}
+
+/* Navigatsiya panelini shaffof va zamonaviy qilish */
+.nav {
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 80%, transparent) !important;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Kartochkalarga premium ko'rinish va soya berish */
+.stat-card, .plan-item, .pay-modal {
+  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover, .plan-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 30px -10px rgba(34, 197, 94, 0.15);
+}
+
+/* Asosiy tugmalarga chiroyli yorug'lik effekti (Glow) */
+.btn, .btn-sub {
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);
+  transition: all 0.25s ease;
+}
+.btn:hover, .btn-sub:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+}
+/* --------------------------------------------------------------------------------------------------- */
+/* =========================================
+   ZAMONAVIY FINTECH & SAAS DIZAYN PAKETI
+   ========================================= */
+
+/* 1. Yumshoq va boy orqa fon */
+body {
+  background-color: #f4f7f5 !important;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(22, 163, 74, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%) !important;
+}
+
+/* 2. Boshqaruv paneli (App oynasi) ni zamonaviy qilish */
+.app, [class*="board"], [class*="panel"], [class*="card"] {
+  border-radius: 22px !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.03) !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
+}
+
+/* 3. Ichki kichik statistika kartochkalari (Joriy davr litri, Sof foyda...) */
+[class*="kpi"], [class*="stat"], [class*="box"], [class*="metric"] {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02) !important;
+  transition: all 0.25s ease !important;
+}
+
+[class*="kpi"]:hover, [class*="stat"]:hover, [class*="box"]:hover {
+  transform: translateY(-4px) !important;
+  border-color: #86efac !important;
+  box-shadow: 0 14px 24px -6px rgba(22, 163, 74, 0.14) !important;
+}
+
+/* 4. Yuqoridagi menyu tugmalari (Bosh sahifa, Yozish, Hisob...) */
+[role="tablist"] button, .tabs button, .tab {
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+[role="tablist"] button[aria-selected="true"], .tab.active {
+  background: linear-gradient(135deg, #166534 0%, #15803d 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(22, 101, 52, 0.28) !important;
+}
+
+/* 5. Barcha asosiy tugmalarga jonli gradient va soya */
+.btn, button.primary {
+  background: linear-gradient(135deg, #166534 0%, #16a34a 100%) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25) !important;
+}
+
+/* 6. Tungi rejim (Dark mode) uchun moslashuv */
+[data-theme="dark"] body {
+  background-color: #090d0b !important;
+  background-image: radial-gradient(at 0% 0%, rgba(34, 197, 94, 0.12) 0px, transparent 50%) !important;
+}
+[data-theme="dark"] [class*="kpi"], 
+[data-theme="dark"] [class*="stat"], 
+[data-theme="dark"] [class*="box"] {
+  background: linear-gradient(145deg, #131c17 0%, #0f1713 100%) !important;
+  border-color: #1f2e26 !important;
+}
+/* --------------------------------------------------------------------------- */
 </style>
 </head>
 <body>
@@ -293,6 +497,7 @@ input,select,textarea{border-radius:12px}
           </div>
           <button class="btn alt icon" id="theme" type="button" aria-label="Tungi/kunduzgi rejim">◐</button>
   <a class="btn sm" href="#daftar">Daftar</a>
+  <button type="button" class="btn-sub" onclick="openPayModal()">💳 Obuna</button>
 </div></div>
 
 <div class="wrap" id="top">
@@ -385,6 +590,7 @@ input,select,textarea{border-radius:12px}
             </div>
           </div>
           <button class="btn full" id="add" type="button">Daftarga yozish</button>
+          <button type="button" class="btn-sub" onclick="openPayModal()">💳 Obuna</button>
         </div>
         <p class="hint" id="msg" role="status" aria-live="polite"></p>
         <h3>Oxirgi yozuvlar</h3>
@@ -1214,6 +1420,49 @@ async function init(){
 }
 init();
 })();
+</script>
+<!-- To'lov Modal Oynasi -->
+<div id="payModal" class="pay-modal-backdrop" onclick="if(event.target===this) closePayModal()">
+  <div class="pay-modal">
+    <button type="button" class="pay-close" onclick="closePayModal()">×</button>
+    <h3 style="margin:0 0 4px; font-size:20px;">Obuna va To‘lov</h3>
+    <p style="margin:0; font-size:13px; color:#64748b;">Tarif shartlari va to‘lov usulini tanlang:</p>
+
+    <div class="plan-list">
+      <div class="plan-item active">
+        <span>1-oy (Sinov muddati)</span>
+        <span style="color:#16a34a;">Bepul</span>
+      </div>
+      <div class="plan-item">
+        <span>2-oy (Imtiyozli tarif)</span>
+        <span>100 000 so‘m</span>
+      </div>
+      <div class="plan-item">
+        <span>3-oydan boshlab</span>
+        <span>200 000 so‘m/oy</span>
+      </div>
+    </div>
+
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">To‘lov tizimini tanlang:</div>
+    <div class="pay-methods">
+      <button type="button" class="pay-btn click" onclick="startPayment('Click')">Click</button>
+      <button type="button" class="pay-btn payme" onclick="startPayment('Payme')">Payme</button>
+      <button type="button" class="pay-btn hamkor" onclick="startPayment('Hamkor')">Hamkor</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openPayModal() {
+    document.getElementById('payModal').classList.add('open');
+  }
+  function closePayModal() {
+    document.getElementById('payModal').classList.remove('open');
+  }
+  function startPayment(provider) {
+    // Hozircha test xabari (Merchant ID ulangach shu yerdan to'lov havolasiga o'tadi)
+    alert(provider + " orqali to'lov oynasiga yo'naltirilmoqda...");
+  }
 </script>
 </body>
 </html>
